@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>محفظة محمد</title>
+<body style="font-family:sans-serif;text-align:center;padding:40px">
+<h1>محفظة محمد</h1>
+<a id="d" href="Mohammed-Wallet.apk" download style="display:inline-block;padding:16px 32px;background:#0d4f4a;color:#fff;border-radius:12px;text-decoration:none">تنزيل التطبيق</a>
+<script>
+const user=location.hostname.split('.')[0], repo=location.pathname.split('/')[1]||location.hostname;
+fetch(`https://api.github.com/repos/${user}/${repo}/contents/`).then(r=>r.json()).then(list=>{
+  const f=list.find(x=>x.name.toLowerCase().endsWith('.apk'));
+  if(f)document.getElementById('d').href=encodeURIComponent(f.name);
+}).catch(()=>{});
+</script>
+</body>
+</html>
